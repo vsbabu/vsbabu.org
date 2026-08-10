@@ -18,8 +18,18 @@
     <link href="https://vsbabu.org/atom.xml" rel="self" type="application/atom+xml"/>
     <link href="https://vsbabu.org" rel="alternate" type="text/html"/>
     <generator uri="https://www.getzola.org/">Zola</generator>
-    <updated>2026-05-30T18:00:00+05:30</updated>
+    <updated>2026-08-10T18:00:00+05:30</updated>
     <id>https://vsbabu.org/atom.xml</id><entry xml:lang="en">
+        <title>India&#x27;s EVs under Dragon&#x27;s shadow</title>
+        <published>2026-08-10T18:00:00+05:30</published>
+        <updated>2026-08-10T18:00:00+05:30</updated>
+        <author>
+            <name>Satheesh Vattekkat</name>
+        </author>
+        <link rel="alternate" href="https://vsbabu.org/blog/chinas_shadow_on_evs/" type="text/html"/>
+        <id>https://vsbabu.org/blog/chinas_shadow_on_evs/</id>
+        <summary type="html">India&#x27;s EV industry is dependent on China. By how much?</summary>
+        </entry><entry xml:lang="en">
         <title>Ubuntu 26.04 - Resolute Raccoon post install</title>
         <published>2026-05-30T18:00:00+05:30</published>
         <updated>2026-05-30T18:00:00+05:30</updated>
