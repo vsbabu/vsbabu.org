@@ -66,6 +66,10 @@
         <lastmod>2020-03-31T08:00:00+05:30</lastmod>
     </url>
     <url>
+        <loc>https://vsbabu.org/blog/linuxmint_27_postinstall/</loc>
+        <lastmod>2026-12-20T11:00:00+05:30</lastmod>
+    </url>
+    <url>
         <loc>https://vsbabu.org/blog/node_red_api/</loc>
         <lastmod>2019-08-27T06:00:00+05:30</lastmod>
     </url>
@@ -193,6 +197,9 @@
     </url>
     <url>
         <loc>https://vsbabu.org/tags/mindmap/</loc>
+    </url>
+    <url>
+        <loc>https://vsbabu.org/tags/mint/</loc>
     </url>
     <url>
         <loc>https://vsbabu.org/tags/mysql/</loc>

@@ -18,8 +18,18 @@
     <link href="https://vsbabu.org/atom.xml" rel="self" type="application/atom+xml"/>
     <link href="https://vsbabu.org" rel="alternate" type="text/html"/>
     <generator uri="https://www.getzola.org/">Zola</generator>
-    <updated>2026-08-10T18:00:00+05:30</updated>
+    <updated>2026-12-20T11:00:00+05:30</updated>
     <id>https://vsbabu.org/atom.xml</id><entry xml:lang="en">
+        <title>LinuxMint 27 - Adrien Cinnamon post install</title>
+        <published>2026-12-20T11:00:00+05:30</published>
+        <updated>2026-12-20T11:00:00+05:30</updated>
+        <author>
+            <name>Satheesh Vattekkat</name>
+        </author>
+        <link rel="alternate" href="https://vsbabu.org/blog/linuxmint_27_postinstall/" type="text/html"/>
+        <id>https://vsbabu.org/blog/linuxmint_27_postinstall/</id>
+        <summary type="html">Things to do after fresh install of Linux Mint 27</summary>
+        </entry><entry xml:lang="en">
         <title>India&#x27;s EVs under Dragon&#x27;s shadow</title>
         <published>2026-08-10T18:00:00+05:30</published>
         <updated>2026-08-10T18:00:00+05:30</updated>
