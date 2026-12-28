@@ -21,12 +21,14 @@ sudo apt upgrade
 
 sudo apt install   \
   foot foot-themes \ # light weight wayland terminal
-  fish             \ # nice shell
+  fish tmux        \ # nice shell, multiplexer
   emacs            \ # it is also an editor among a lot many other things
   gimp             \ # image editing
   gimp-data-extras \
   imagemagick      \
-  exiftool         
+  exiftool         \
+  qpdf             \ # when you need to trust certs for pdfs
+  python3-huggingface-hub
 
 # set fish as my login shell
 chsh -s $(which fish)
@@ -142,6 +144,7 @@ sudo apt install
    pavucontrol                               \   # volume control utility
    wl-clipboard cliphist swappy wf-recorder  \   # clipboard, screen record 
    sway-things                               \   # nice setup utility
+   autotiling                                \   # sane tiling setup
    grim                                          # screenshot cli
 ```
 
@@ -153,4 +156,62 @@ To uninstall, just run the same command changing `install` with `purge` followed
 Note: This seems to cause `waybar` to start in Cinnamon too. Disable it by:
 ```sh
 systemctl --user disable --now waybar.service
+```
+
+### Unmount/mount on suspend/resume
+
+I've an external thumbdrive that I use to store models and `uv` cache. After suspend, 
+some times that drive gets corrupted. To stop this from happening, we can add `systemd`
+hooks to automatically unmount the drive before suspend and mount it when you resume
+from sleep.
+
+Use `sudo` to create two executable scripts as below.
+
+```sh  /usr/lib/systemd/system-sleep/unmount-usb
+UUID="8daf0a8d-5372-4a69-b93c-db420b2877c1"
+
+if [ "$1" = "pre" ]; then
+    sync
+    # Find the device path by UUID and unmount if mounted
+    DEV=$(blkid -U "$UUID")
+    if [ -n "$DEV" ] && findmnt -n "$DEV" >/dev/null; then
+        umount -l "$DEV" || udisksctl unmount -b "$DEV"
+    fi
+fi
+
+#~ this below is to unmount ALL mounted USBs. I prefer specific once
+#~ to be unmount
+#if [ "$1" = "pre" ]; then
+#    sync
+#    # Loop through all USB-connected block partitions and unmount them
+#    for dev in $(lsblk -rpno NAME,TRAN,TYPE | awk '$2=="usb" && $3=="part" {print $1}'); do
+#        if findmnt -n "$dev" >/dev/null; then
+#            umount "$dev"
+#        fi
+#    done
+#fi
+
+```
+
+```sh  /usr/lib/systemd/system-sleep/mount-usb-on-resume
+#!/bin/bash
+
+UUID="8daf0a8d-5372-4a69-b93c-db420b2877c1"
+MOUNT_POINT="/run/media/vsbabu/dotcache"
+
+case "$1" in
+    post)
+        # Wait briefly for the USB bus and block device to re-initialize
+        for i in {1..10}; do
+            if [ -e "/dev/disk/by-uuid/$UUID" ]; then
+                mkdir -p "$MOUNT_POINT"
+                if ! mountpoint -q "$MOUNT_POINT"; then
+                    mount -U "$UUID" "$MOUNT_POINT"
+                fi
+                break
+            fi
+            sleep 1
+        done
+        ;;
+esac
 ```
