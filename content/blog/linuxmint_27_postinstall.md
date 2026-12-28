@@ -167,8 +167,11 @@ from sleep.
 
 Use `sudo` to create two executable scripts as below.
 
-```sh  /usr/lib/systemd/system-sleep/unmount-usb
-UUID="8daf0a8d-5372-4a69-b93c-db420b2877c1"
+`/usr/lib/systemd/system-sleep/unmount-usb`
+
+```sh
+#!/bin/sh 
+UUID="8daf0a8d-****-****-****-****0b2877c1"
 
 if [ "$1" = "pre" ]; then
     sync
@@ -193,11 +196,12 @@ fi
 
 ```
 
-```sh  /usr/lib/systemd/system-sleep/mount-usb-on-resume
+`/usr/lib/systemd/system-sleep/mount-usb-on-resume`
+```sh
 #!/bin/bash
 
-UUID="8daf0a8d-5372-4a69-b93c-db420b2877c1"
-MOUNT_POINT="/run/media/vsbabu/dotcache"
+UUID="8daf0a8d-****-****-****-****0b2877c1"
+MOUNT_POINT="/run/media/****/dotcache"
 
 case "$1" in
     post)
