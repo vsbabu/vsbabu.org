@@ -155,7 +155,7 @@ content="default-src 'self';font-src &#x27;self&#x27; data:;img-src &#x27;self&#
 </span>
 
             
-                <li>20th Dec 2026</li><li title="396 words"><span class='separator' aria-hidden='true'>•</span>2 min read</li><li class="tag"><span class='separator' aria-hidden='true'>•</span>Tags:&nbsp;</li><li class="tag"><a href="https://vsbabu.org/tags/linux/">linux</a>,&nbsp;</li><li class="tag"><a href="https://vsbabu.org/tags/mint/">mint</a>,&nbsp;</li><li class="tag"><a href="https://vsbabu.org/tags/ubuntu/">ubuntu</a>,&nbsp;</li><li class="tag"><a href="https://vsbabu.org/tags/snippet/">snippet</a></li>
+                <li>20th Dec 2026</li><li title="456 words"><span class='separator' aria-hidden='true'>•</span>3 min read</li><li class="tag"><span class='separator' aria-hidden='true'>•</span>Tags:&nbsp;</li><li class="tag"><a href="https://vsbabu.org/tags/linux/">linux</a>,&nbsp;</li><li class="tag"><a href="https://vsbabu.org/tags/mint/">mint</a>,&nbsp;</li><li class="tag"><a href="https://vsbabu.org/tags/ubuntu/">ubuntu</a>,&nbsp;</li><li class="tag"><a href="https://vsbabu.org/tags/snippet/">snippet</a></li>
         </ul>
 
         <section class="body"><p>Quick snippets and utils that I use to get going once OS install is complete. My laptop is a dual-boot with Windows 11. It already <a href="../ubuntu_26_04_postinstall/">had Ubuntu 26.04</a> and many of the utils I use are already installed under brew. Since only root was formatted, work needed was simple.</p>
@@ -168,12 +168,14 @@ Basics</h2>
 <span class="giallo-l"></span>
 <span class="giallo-l"><span class="z-entity z-name z-function">sudo</span><span class="z-string"> apt install</span><span class="z-constant z-character z-escape">   \</span></span>
 <span class="giallo-l"><span class="z-string">  foot foot-themes</span><span class="z-constant z-character z-escape"> \ </span><span class="z-string"># light weight wayland terminal</span></span>
-<span class="giallo-l"><span class="z-entity z-name z-function">  fish</span><span class="z-constant z-character z-escape">             \ </span><span class="z-string"># nice shell</span></span>
+<span class="giallo-l"><span class="z-entity z-name z-function">  fish</span><span class="z-string"> tmux</span><span class="z-constant z-character z-escape">        \ </span><span class="z-string"># nice shell, multiplexer</span></span>
 <span class="giallo-l"><span class="z-entity z-name z-function">  emacs</span><span class="z-constant z-character z-escape">            \ </span><span class="z-string"># it is also an editor among a lot many other things</span></span>
 <span class="giallo-l"><span class="z-entity z-name z-function">  gimp</span><span class="z-constant z-character z-escape">             \ </span><span class="z-string"># image editing</span></span>
 <span class="giallo-l"><span class="z-entity z-name z-function">  gimp-data-extras</span><span class="z-constant z-character z-escape"> \</span></span>
 <span class="giallo-l"><span class="z-string">  imagemagick</span><span class="z-constant z-character z-escape">      \</span></span>
-<span class="giallo-l"><span class="z-string">  exiftool</span><span class="z-source">         </span></span>
+<span class="giallo-l"><span class="z-string">  exiftool</span><span class="z-constant z-character z-escape">         \</span></span>
+<span class="giallo-l"><span class="z-string">  qpdf</span><span class="z-constant z-character z-escape">             \ </span><span class="z-string"># when you need to trust certs for pdfs</span></span>
+<span class="giallo-l"><span class="z-entity z-name z-function">  python3-huggingface-hub</span></span>
 <span class="giallo-l"></span>
 <span class="giallo-l"><span class="z-punctuation z-definition z-comment z-comment"># set fish as my login shell</span></span>
 <span class="giallo-l"><span class="z-entity z-name z-function">chsh</span><span class="z-string"> -s</span><span class="z-punctuation"> $(</span><span class="z-support z-function z-builtin">which</span><span class="z-string"> fish</span><span class="z-punctuation">)</span></span></code></pre>
@@ -251,12 +253,61 @@ Wayland Tiling WM - Sway</h2>
 <span class="giallo-l"><span class="z-entity z-name z-function">   pavucontrol</span><span class="z-constant z-character z-escape">                               \ </span><span class="z-punctuation z-definition z-comment z-comment">  # volume control utility</span></span>
 <span class="giallo-l"><span class="z-entity z-name z-function">   wl-clipboard</span><span class="z-string"> cliphist swappy wf-recorder</span><span class="z-constant z-character z-escape">  \ </span><span class="z-punctuation z-definition z-comment z-comment">  # clipboard, screen record </span></span>
 <span class="giallo-l"><span class="z-entity z-name z-function">   sway-things</span><span class="z-constant z-character z-escape">                               \ </span><span class="z-punctuation z-definition z-comment z-comment">  # nice setup utility</span></span>
+<span class="giallo-l"><span class="z-entity z-name z-function">   autotiling</span><span class="z-constant z-character z-escape">                                \ </span><span class="z-punctuation z-definition z-comment z-comment">  # sane tiling setup</span></span>
 <span class="giallo-l"><span class="z-entity z-name z-function">   grim</span><span class="z-punctuation z-definition z-comment z-comment">                                          # screenshot cli</span></span></code></pre>
 <p>Configs are available on Github as follows <a rel="external" href="https://github.com/vsbabu/configs/tree/master/sway">sway</a>, <a rel="external" href="https://github.com/vsbabu/configs/tree/master/foot">foot terminal</a>, <a rel="external" href="https://github.com/vsbabu/configs/tree/master/fuzzel">fuzzel launcher</a>,
 <a rel="external" href="https://github.com/vsbabu/configs/tree/master/waybar">waybar</a></p>
 <p>To uninstall, just run the same command changing <code>install</code> with <code>purge</code> followed by <code>sudo apt autoremove</code>.</p>
 <p>Note: This seems to cause <code>waybar</code> to start in Cinnamon too. Disable it by:</p>
-<pre class="giallo z-code"><code data-lang="shellscript"><span class="giallo-l"><span class="z-entity z-name z-function">systemctl</span><span class="z-string"> --user disable --now waybar.service</span></span></code></pre>
+<pre class="giallo z-code"><code data-lang="shellscript"><span class="giallo-l"><span class="z-entity z-name z-function">systemctl</span><span class="z-string"> --user disable --now waybar.service</span></span></code></pre><h3 id="Unmount/mount_on_suspend/resume"><a class="header-anchor no-hover-padding" href="#Unmount&#x2F;mount_on_suspend&#x2F;resume" aria-label="Anchor link for: Unmount&#x2F;mount_on_suspend&#x2F;resume"><span class="link-icon" aria-hidden="true"></span></a>
+Unmount/mount on suspend/resume</h3>
+<p>I’ve an external thumbdrive that I use to store models and <code>uv</code> cache. After suspend,
+some times that drive gets corrupted. To stop this from happening, we can add <code>systemd</code>
+hooks to automatically unmount the drive before suspend and mount it when you resume
+from sleep.</p>
+<p>Use <code>sudo</code> to create two executable scripts as below.</p>
+<pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>UUID=&quot;8daf0a8d-5372-4a69-b93c-db420b2877c1&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>if [ &quot;$1&quot; = &quot;pre&quot; ]; then</span></span>
+<span class="giallo-l"><span>    sync</span></span>
+<span class="giallo-l"><span>    # Find the device path by UUID and unmount if mounted</span></span>
+<span class="giallo-l"><span>    DEV=$(blkid -U &quot;$UUID&quot;)</span></span>
+<span class="giallo-l"><span>    if [ -n &quot;$DEV&quot; ] &amp;&amp; findmnt -n &quot;$DEV&quot; &gt;/dev/null; then</span></span>
+<span class="giallo-l"><span>        umount -l &quot;$DEV&quot; || udisksctl unmount -b &quot;$DEV&quot;</span></span>
+<span class="giallo-l"><span>    fi</span></span>
+<span class="giallo-l"><span>fi</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>#~ this below is to unmount ALL mounted USBs. I prefer specific once</span></span>
+<span class="giallo-l"><span>#~ to be unmount</span></span>
+<span class="giallo-l"><span>#if [ &quot;$1&quot; = &quot;pre&quot; ]; then</span></span>
+<span class="giallo-l"><span>#    sync</span></span>
+<span class="giallo-l"><span>#    # Loop through all USB-connected block partitions and unmount them</span></span>
+<span class="giallo-l"><span>#    for dev in $(lsblk -rpno NAME,TRAN,TYPE | awk &#39;$2==&quot;usb&quot; &amp;&amp; $3==&quot;part&quot; {print $1}&#39;); do</span></span>
+<span class="giallo-l"><span>#        if findmnt -n &quot;$dev&quot; &gt;/dev/null; then</span></span>
+<span class="giallo-l"><span>#            umount &quot;$dev&quot;</span></span>
+<span class="giallo-l"><span>#        fi</span></span>
+<span class="giallo-l"><span>#    done</span></span>
+<span class="giallo-l"><span>#fi</span></span>
+<span class="giallo-l"></span></code></pre><pre class="giallo z-code"><code data-lang="plain"><span class="giallo-l"><span>#!/bin/bash</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>UUID=&quot;8daf0a8d-5372-4a69-b93c-db420b2877c1&quot;</span></span>
+<span class="giallo-l"><span>MOUNT_POINT=&quot;/run/media/vsbabu/dotcache&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>case &quot;$1&quot; in</span></span>
+<span class="giallo-l"><span>    post)</span></span>
+<span class="giallo-l"><span>        # Wait briefly for the USB bus and block device to re-initialize</span></span>
+<span class="giallo-l"><span>        for i in {1..10}; do</span></span>
+<span class="giallo-l"><span>            if [ -e &quot;/dev/disk/by-uuid/$UUID&quot; ]; then</span></span>
+<span class="giallo-l"><span>                mkdir -p &quot;$MOUNT_POINT&quot;</span></span>
+<span class="giallo-l"><span>                if ! mountpoint -q &quot;$MOUNT_POINT&quot;; then</span></span>
+<span class="giallo-l"><span>                    mount -U &quot;$UUID&quot; &quot;$MOUNT_POINT&quot;</span></span>
+<span class="giallo-l"><span>                fi</span></span>
+<span class="giallo-l"><span>                break</span></span>
+<span class="giallo-l"><span>            fi</span></span>
+<span class="giallo-l"><span>            sleep 1</span></span>
+<span class="giallo-l"><span>        done</span></span>
+<span class="giallo-l"><span>        ;;</span></span>
+<span class="giallo-l"><span>esac</span></span></code></pre>
         </section>
 
         
@@ -377,6 +428,16 @@ Wayland Tiling WM - Sway</h2>
             
             
                 <li><a href="https://vsbabu.org/blog/linuxmint_27_postinstall/#Wayland_Tiling_WM_-_Sway">Wayland Tiling WM - Sway</a>
+                    
+                        <ul>
+                            
+                                
+                                    <li><a href="https://vsbabu.org/blog/linuxmint_27_postinstall/#Unmount/mount_on_suspend/resume">Unmount&#x2F;mount on suspend&#x2F;resume</a>
+                                        
+                                    </li>
+                                
+                            
+                        </ul>
                     
                 </li>
             
